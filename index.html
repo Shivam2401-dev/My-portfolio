@@ -5,12 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Shivam | Full-Stack Developer & Designer</title>
+    <title>Shivam Kumar | Full-Stack Web Developer</title>
     <meta name="description"
-        content="Shivam's portfolio — A creative developer building stunning digital experiences. Available for hire.">
-    <meta name="author" content="Shivam">
+        content="Portfolio of Shivam Kumar — Full-Stack Web Developer specializing in Next.js, React.js, TypeScript, PHP, MySQL, and production e-commerce platforms like Neelghar and The Baricha.">
+    <meta name="author" content="Shivam Kumar">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#050510">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shivam Kumar | Full-Stack Web Developer">
+    <meta property="og:description"
+        content="Full-Stack Web Developer building scalable web applications, secure APIs, and production e-commerce platforms.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050510'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='url(%23g)' font-family='monospace' font-size='26' font-weight='700'%3ESK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -20,583 +26,858 @@
 </head>
 
 <body>
+    <!-- SKIP LINK -->
+    <a class="skip-link" href="#about">Skip to main content</a>
+
     <!-- PRELOADER -->
-    <div class="preloader" id="preloader">
+    <div class="preloader" id="preloader" aria-hidden="true">
         <canvas id="loaderCanvas"></canvas>
         <div class="preloader-inner">
             <div class="preloader-logo">
-                <span class="preloader-logo-bracket">&lt;</span>
-                <span class="preloader-logo-text">Shivam</span>
-                <span class="preloader-logo-bracket">/&gt;</span>
+                <span class="preloader-logo-bracket">&lt;</span><span
+                    class="preloader-logo-text">Shivam</span><span class="preloader-logo-bracket">/&gt;</span>
             </div>
-            <div class="preloader-counter" id="preloaderCounter">0 %</div>
+            <div class="preloader-counter" id="preloaderCounter">0%</div>
             <div class="preloader-bar">
                 <div class="preloader-bar-fill" id="preloaderBarFill"></div>
             </div>
-            <div class="preloader-tagline">Loading experience...</div>
+            <div class="preloader-tagline">Preparing portfolio</div>
         </div>
     </div>
 
     <!-- INTERACTIVE CANVAS -->
-    <canvas id="bgCanvas"></canvas>
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
     <!-- NOISE -->
-    <div class="noise"></div>
+    <div class="noise" aria-hidden="true"></div>
 
     <!-- SCROLL PROGRESS -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- CURSOR -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
     <!-- NAV -->
-    <nav class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#hero" class="nav-logo" data-hover>
-                <span class="nav-logo-char">&lt;</span>Shivam<span class="nav-logo-char">/&gt;</span>
+    <header>
+        <nav class="nav" id="nav" aria-label="Primary navigation">
+            <div class="nav-inner">
+                <a href="#hero" class="nav-logo" data-hover aria-label="Shivam Kumar home">
+                    <span class="nav-logo-char">&lt;</span>Shivam<span class="nav-logo-char">/&gt;</span>
+                </a>
+                <button class="nav-burger" id="navBurger" type="button" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="navLinks">
+                    <span></span><span></span>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="#about" class="nav-link" data-hover>About</a>
+                    <a href="#skills" class="nav-link" data-hover>Skills</a>
+                    <a href="#work" class="nav-link" data-hover>Work</a>
+                    <a href="#experience" class="nav-link" data-hover>Journey</a>
+                    <a href="#hire" class="nav-link nav-link-cta" data-hover>Let's Talk</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- HERO -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow" data-reveal>
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Open to Full-Stack Opportunities</span>
+                </div>
+                <h1 class="hero-title" data-reveal data-delay="1">
+                    <span class="hero-title-line">
+                        <span class="hero-title-word" data-glitch="Shivam Kumar">Shivam Kumar</span>
+                    </span>
+                </h1>
+                <div class="hero-sub" data-reveal data-delay="2">
+                    <span class="hero-sub-static">I build </span>
+                    <span class="hero-typed" id="heroTyped">full-stack web applications</span>
+                    <span class="hero-typed-cursor" aria-hidden="true"></span>
+                </div>
+                <p class="hero-desc" data-reveal data-delay="3">
+                    Full-Stack Web Developer &middot; Web Applications &middot; JavaScript &middot; E-Commerce Development
+                </p>
+                <div class="hero-actions" data-reveal data-delay="4">
+                    <a href="#work" class="btn-glow" data-hover>
+                        <span>Explore My Work</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                    <a href="#hire" class="btn-glass" data-hover>
+                        <span>Get In Touch</span>
+                    </a>
+                </div>
+                <div class="hero-socials" data-reveal data-delay="5">
+                    <a href="https://github.com/Shivam2401-dev" target="_blank" rel="noopener noreferrer"
+                        class="hero-social-link" data-hover aria-label="GitHub profile">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/shivam-kumar-83ba3a269" target="_blank"
+                        rel="noopener noreferrer" class="hero-social-link" data-hover aria-label="LinkedIn profile">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                    </a>
+                    <a href="mailto:kumarshivam250104@gmail.com" class="hero-social-link" data-hover
+                        aria-label="Send email to Shivam Kumar">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <a href="#about" class="hero-scroll" aria-label="Scroll to About section" data-hover>
+                <div class="hero-scroll-mouse">
+                    <div class="hero-scroll-wheel"></div>
+                </div>
+                <span>Scroll</span>
             </a>
-            <!-- <div class="nav-status">
-                <span class="status-dot"></span>
-                Available for work
-            </div> -->
-            <button class="nav-burger" id="navBurger" aria-label="Menu">
-                <span></span><span></span>
-            </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#about" class="nav-link" data-hover>About</a>
-                <a href="#skills" class="nav-link" data-hover>Skills</a>
-                <a href="#work" class="nav-link" data-hover>Work</a>
-                <a href="#experience" class="nav-link" data-hover>Journey</a>
-                <a href="#hire" class="nav-link nav-link-cta" data-hover>Let's Talk</a>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-inner">
+                <div class="marquee-track">
+                    <span>FULL-STACK WEB DEVELOPER</span><span class="marquee-sep">&#9670;</span>
+                    <span>NEXT.JS &amp; REACT.JS</span><span class="marquee-sep">&#9670;</span>
+                    <span>TYPESCRIPT &amp; JAVASCRIPT</span><span class="marquee-sep">&#9670;</span>
+                    <span>PHP &amp; MYSQL</span><span class="marquee-sep">&#9670;</span>
+                    <span>RESTFUL APIS</span><span class="marquee-sep">&#9670;</span>
+                    <span>E-COMMERCE PLATFORMS</span><span class="marquee-sep">&#9670;</span>
+                    <span>JWT &amp; SECURE AUTH</span><span class="marquee-sep">&#9670;</span>
+                    <span>PERFORMANCE OPTIMIZATION</span><span class="marquee-sep">&#9670;</span>
+                </div>
+                <div class="marquee-track">
+                    <span>FULL-STACK WEB DEVELOPER</span><span class="marquee-sep">&#9670;</span>
+                    <span>NEXT.JS &amp; REACT.JS</span><span class="marquee-sep">&#9670;</span>
+                    <span>TYPESCRIPT &amp; JAVASCRIPT</span><span class="marquee-sep">&#9670;</span>
+                    <span>PHP &amp; MYSQL</span><span class="marquee-sep">&#9670;</span>
+                    <span>RESTFUL APIS</span><span class="marquee-sep">&#9670;</span>
+                    <span>E-COMMERCE PLATFORMS</span><span class="marquee-sep">&#9670;</span>
+                    <span>JWT &amp; SECURE AUTH</span><span class="marquee-sep">&#9670;</span>
+                    <span>PERFORMANCE OPTIMIZATION</span><span class="marquee-sep">&#9670;</span>
+                </div>
             </div>
         </div>
-    </nav>
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-eyebrow" data-reveal>
-                <span class="status-dot"></span> Hello, I'm
-            </div>
-            <h1 class="hero-title" data-reveal data-delay="1">
-                <span class="hero-title-line"><span class="hero-title-word" data-glitch="Shivam Kumar">Shivam
-                        Kumar</span></span>
-            </h1>
-            <div class="hero-sub" data-reveal data-delay="2">
-                <span class="hero-sub-static">I craft </span>
-                <span class="hero-typed" id="heroTyped"></span>
-                <span class="hero-typed-cursor"></span>
-            </div>
-            <p class="hero-desc" data-reveal data-delay="3">
-                Pixel-perfect interfaces · Buttery-smooth animations · Code that scales
-            </p>
-            <div class="hero-actions" data-reveal data-delay="4">
-                <a href="#work" class="btn-glow" data-hover>
-                    <span>Explore My Work</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                </a>
-                <a href="#hire" class="btn-glass" data-hover>
-                    <span>Hire Me</span>
-                </a>
-            </div>
-            <div class="hero-socials" data-reveal data-delay="5">
-                <a href="https://github.com/Shivam2401-dev" target="_blank" rel="noopener" class="hero-social-link"
-                    data-hover aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg></a>
-                <a href="https://www.linkedin.com/in/shivam-kumar-83ba3a269" target="_blank" rel="noopener"
-                    class="hero-social-link" data-hover aria-label="LinkedIn"><svg width="20" height="20"
-                        viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg></a>
-                <a href="mailto:shivamsingh25104@gmail.com" class="hero-social-link" data-hover aria-label="Email"><svg
-                        width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg></a>
-            </div>
-        </div>
-        <!-- <div class="hero-scroll">
-            <div class="hero-scroll-mouse">
-                <div class="hero-scroll-wheel"></div>
-            </div>
-            <span>Scroll</span>
-        </div> -->
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee">
-        <div class="marquee-inner">
-            <span>CREATIVE FULL-STACK DEVELOPER</span><span class="marquee-sep">◆</span>
-            <span>HTML & CSS</span><span class="marquee-sep">◆</span>
-            <span>FRONTEND DEVELOPER</span><span class="marquee-sep">◆</span>
-            <span>BACKEND DEVELOPER</span><span class="marquee-sep">◆</span>
-            <span>FULL STACK WEB APPS</span><span class="marquee-sep">◆</span>
-            <span>JAVASCRIPT & PHP</span><span class="marquee-sep">◆</span>
-            <span>CREATIVE DESGINER</span><span class="marquee-sep">◆</span>
-            <span>FRONTEND EXPERT</span><span class="marquee-sep">◆</span>
-            <span>BACKEND EXPERT</span><span class="marquee-sep">◆</span>
-        </div>
-    </div>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="container">
-            <div class="section-label" data-reveal><span>01</span> About Me</div>
-            <div class="about-layout">
-                <div class="about-visual" data-reveal>
-                    <div class="about-card-3d">
-                        <div class="about-avatar">
-                            <img src="https://api.dicebear.com/7.x/initials/svg?seed=SK&backgroundColor=7c3aed&textColor=ffffff&fontSize=40"
-                                alt="Shivam">
-                            <div class="about-avatar-ring"></div>
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-label" data-reveal><span>01</span> About Me</div>
+                <div class="about-layout">
+                    <div class="about-visual" data-reveal>
+                        <div class="about-card-3d">
+                            <div class="about-avatar">
+                                <div class="about-monogram" aria-hidden="true">SK</div>
+                                <div class="about-avatar-ring" aria-hidden="true"></div>
+                            </div>
+                            <div class="about-card-info">
+                                <p class="about-card-name">Shivam Kumar</p>
+                                <p class="about-card-role">Full-Stack Web Developer</p>
+                                <div class="about-card-meta">
+                                    <span>India</span>
+                                    <span class="meta-dot">&bull;</span>
+                                    <span>B.Tech CSE '27</span>
+                                </div>
+                            </div>
+                            <div class="about-card-sites">
+                                <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer" data-hover>
+                                    neelghar.com &#8599;
+                                </a>
+                                <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer" data-hover>
+                                    thebaricha.com &#8599;
+                                </a>
+                            </div>
+                            <div class="about-card-shine" aria-hidden="true"></div>
                         </div>
-                        <div class="about-card-info">
-                            <p class="about-card-name">Shivam Kumar</p>
-                            <p class="about-card-role">Full Stack Web Developer</p>
-                        </div>
-                        <div class="about-card-shine"></div>
+                    </div>
+                    <div class="about-text-block" data-reveal data-delay="1">
+                        <h2 class="about-headline">I architect and ship<br><span class="gradient-text">end-to-end web
+                                applications.</span>
+                        </h2>
+                        <p class="about-para">I'm a Full-Stack Web Developer and final-year B.Tech Computer Science
+                            student experienced in taking web products from schema design to production deployment. I
+                            focus on building <em>secure authentication systems</em>, <em>clean RESTful APIs</em>, and
+                            <em>fast, responsive user interfaces</em>.
+                        </p>
+                        <p class="about-para">My work is backed by a full-stack developer internship at <em>Techies
+                                Gateway</em> and launching two live e-commerce platforms —
+                            <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-link" data-hover>neelghar.com</a> and
+                            <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-link" data-hover>thebaricha.com</a> — handling hundreds of products,
+                            payment integrations, cloud media delivery, and full admin workflows.
+                        </p>
                     </div>
                 </div>
-                <div class="about-text-block" data-reveal data-delay="1">
-                    <h2 class="about-headline">I don't just create websites.<br><span class="gradient-text">I build
-                            digital experiences.</span>
+                <div class="stats-row">
+                    <div class="stat-block" data-reveal data-delay="1">
+                        <div class="stat-num" data-count="770" data-suffix="+">770+</div>
+                        <div class="stat-label">Products Managed<br>on Neelghar</div>
+                    </div>
+                    <div class="stat-block" data-reveal data-delay="2">
+                        <div class="stat-num" data-count="13.6" data-decimals="1" data-suffix="K+">13.6K+</div>
+                        <div class="stat-label">Media Assets on<br>Cloudflare R2</div>
+                    </div>
+                    <div class="stat-block" data-reveal data-delay="3">
+                        <div class="stat-num" data-count="25" data-suffix="%">25%</div>
+                        <div class="stat-label">Smaller Bundle Size<br>at Techies Gateway</div>
+                    </div>
+                    <div class="stat-block" data-reveal data-delay="4">
+                        <div class="stat-num" data-count="2" data-suffix="">2</div>
+                        <div class="stat-label">Live E-Commerce<br>Platforms Shipped</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section section-dark" id="skills">
+            <div class="container">
+                <div class="section-label" data-reveal><span>02</span> Technical Skills</div>
+                <div class="section-header-block" data-reveal>
+                    <h2 class="section-title">Tools &amp; technologies <span class="gradient-text">I work with</span>
                     </h2>
+                    <p class="section-subtitle">Core stack across frontend engineering, backend APIs, relational
+                        databases, and production deployment.</p>
+                </div>
 
-                    <p class="about-para">I'm a full-stack developer passionate about turning ideas into modern,
-                        functional, and visually engaging web experiences. From clean front-end interfaces to powerful
-                        back-end systems, I focus on building websites that are not only beautiful but also practical,
-                        scalable, and user-focused.
-                    </p>
+                <!-- Categorized Resume Skills Matrix -->
+                <div class="skills-grid" data-reveal data-delay="1">
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-card-icon icon-pink" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                            </span>
+                            <h3 class="skill-card-title">Programming Languages</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>JavaScript (ES6+)</span>
+                            <span>TypeScript</span>
+                            <span>PHP</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                        </div>
+                    </article>
 
-                    <p class="about-para">My strength lies in combining design, logic, and performance to create
-                        products that feel smooth, fast, and reliable. I enjoy crafting solutions that solve real
-                        problems, deliver value, and leave a lasting impression through <em>clean code</em>, <em>great
-                            usability</em>, and <em>meaningful experiences</em>.
-                    </p>
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-card-icon icon-cyan" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                                </svg>
+                            </span>
+                            <h3 class="skill-card-title">Frameworks, Libraries &amp; DB</h3>
+                        </div>
+                        <div class="skill-pills">
+                            <span>React.js</span>
+                            <span>Next.js</span>
+                            <span>MySQL</span>
+                            <span>REST APIs</span>
+                            <span>UI Components</span>
+                            <span>Node.js</span>
+                        </div>
+                    </article>
 
-                </div>
-            </div>
-            <div class="stats-row">
-                <div class="stat-block" data-reveal data-delay="1">
-                    <div class="stat-num" data-count="3">0</div>
-                    <div class="stat-label">Projects<br>Shipped</div>
-                </div>
-                <div class="stat-block" data-reveal data-delay="2">
-                    <div class="stat-num" data-count="2">0</div>
-                    <div class="stat-label">Years of<br>Experience</div>
-                </div>
-                <div class="stat-block" data-reveal data-delay="3">
-                    <div class="stat-num" data-count="10">0</div>
-                    <div class="stat-label">Technologies<br>Mastered</div>
-                </div>
-                <div class="stat-block" data-reveal data-delay="4">
-                    <div class="stat-num" data-count="100">0</div>
-                    <div class="stat-label">Client<br>Satisfaction</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section section-dark" id="skills">
-        <div class="container">
-            <div class="section-label" data-reveal><span>02</span> My Arsenal</div>
-            <p class="skills-subtitle" data-reveal>Technologies I use to bring ideas to life</p>
-            <div class="solar-system-wrapper" data-reveal data-delay="1">
-                <div class="solar-system">
-                    <!-- Paths -->
-                    <div class="orbit-path orbit-1"></div>
-                    <div class="orbit-path orbit-2"></div>
-                    <div class="orbit-path orbit-3"></div>
-
-                    <!-- The Sun -->
-                    <div class="sun">
-                        <div class="sun-glow"></div>
-                        <span>SKILLS</span>
-                    </div>
-
-                    <!-- Orbit 1 Planets (Tools) -->
-                    <div class="planet tool-planet" style="--start-angle: 0deg; --radius: 180px; --duration: 20s;">
-                        <span class="planet-text">HTML</span>
-                        <div class="planet-tooltip">HTML5 <div class="tt-bar">
-                                <div class="tt-fill" style="width: 85%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet tool-planet" style="--start-angle: 120deg; --radius: 180px; --duration: 20s;">
-                        <span class="planet-text">CSS</span>
-                        <div class="planet-tooltip">CSS3 <div class="tt-bar">
-                                <div class="tt-fill" style="width: 70%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet tool-planet" style="--start-angle: 240deg; --radius: 180px; --duration: 20s;">
-                        <span class="planet-text">JS</span>
-                        <div class="planet-tooltip">JavaScript <div class="tt-bar">
-                                <div class="tt-fill" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Orbit 2 Planets (Backend) -->
-                    <div class="planet backend-planet" style="--start-angle: 45deg; --radius: 285px; --duration: 35s;">
-                        <span class="planet-text">PHP</span>
-                        <div class="planet-tooltip">PHP <div class="tt-bar">
-                                <div class="tt-fill" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet backend-planet" style="--start-angle: 135deg; --radius: 285px; --duration: 35s;">
-                        <span class="planet-text">PYTHON</span>
-                        <div class="planet-tooltip">Python <div class="tt-bar">
-                                <div class="tt-fill" style="width: 72%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet backend-planet" style="--start-angle: 225deg; --radius: 285px; --duration: 35s;">
-                        <span class="planet-text">GIT</span>
-                        <div class="planet-tooltip">Git/GitHub <div class="tt-bar">
-                                <div class="tt-fill" style="width: 70%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet backend-planet" style="--start-angle: 315deg; --radius: 285px; --duration: 35s;">
-                        <span class="planet-text">MYSQL</span>
-                        <div class="planet-tooltip">MySQL <div class="tt-bar">
-                                <div class="tt-fill" style="width: 65%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Orbit 3 Planets (Frontend) -->
-                    <div class="planet front-planet" style="--start-angle: 0deg; --radius: 390px; --duration: 50s;">
-                        <span class="planet-text">FSWD</span>
-                        <div class="planet-tooltip">Full Stack Web Development <div class="tt-bar">
-                                <div class="tt-fill" style="width: 90%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet front-planet" style="--start-angle: 72deg; --radius: 390px; --duration: 50s;">
-                        <span class="planet-text">ECOM</span>
-                        <div class="planet-tooltip">E-Commerce Devlopment<div class="tt-bar">
-                                <div class="tt-fill" style="width: 85%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet front-planet" style="--start-angle: 144deg; --radius: 390px; --duration: 50s;">
-                        <span class="planet-text">PGI</span>
-                        <div class="planet-tooltip">Payment Gateway Integration <div class="tt-bar">
-                                <div class="tt-fill" style="width: 80%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet front-planet" style="--start-angle: 216deg; --radius: 390px; --duration: 50s;">
-                        <span class="planet-text">H&D</span>
-                        <div class="planet-tooltip">Hosting & Deployment <div class="tt-bar">
-                                <div class="tt-fill" style="width: 70%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="planet front-planet" style="--start-angle: 288deg; --radius: 390px; --duration: 50s;">
-                        <span class="planet-text">RWD</span>
-                        <div class="planet-tooltip">Responsive Web Design <div class="tt-bar">
-                                <div class="tt-fill" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WORK / PROJECTS -->
-    <section class="section" id="work">
-        <div class="container">
-            <div class="section-label" data-reveal><span>03</span> Featured Work</div>
-        </div>
-        <div class="work-showcase">
-            <div class="work-item" data-reveal>
-                <div class="work-item-visual" style="--accent: #7c3aed">
-                    <div class="work-item-num">01</div>
-                    <img src="images/neelghar.jpg" alt="Neelghar">
-                </div>
-                <div class="work-item-info">
-                    <span class="work-item-tag">E-Commerce</span>
-                    <h3 class="work-item-title">Neelghar</h3>
-                    <p class="work-item-desc">A premium traditional and saree e-commerce platform offering a seamless
-                        shopping experience.</p>
-                    <div class="work-item-tech">
-                        <span>PHP</span><span>MySQL</span><span>JavaScript</span><span>HTML/CSS</span>
-                    </div>
-                    <div class="work-item-links"><a href="https://neelghar.com" target="_blank" rel="noopener"
-                            data-hover>Live Demo →</a></div>
-                </div>
-            </div>
-            <div class="work-item work-item-reverse" data-reveal>
-                <div class="work-item-visual" style="--accent: #ec4899">
-                    <div class="work-item-num">02</div>
-                    <img src="images/craftedwithclarity.jpg" alt="Crafted With Clarity">
-                </div>
-                <div class="work-item-info">
-                    <span class="work-item-tag">Blog</span>
-                    <h3 class="work-item-title">Crafted With Clarity</h3>
-                    <p class="work-item-desc">A modern, elegant blog website built to deliver high-quality content with
-                        an exceptional reading experience.</p>
-                    <div class="work-item-tech">
-                        <span>Web Development</span><span>UI/UX Design</span><span>Responsive Layout</span>
-                    </div>
-                    <div class="work-item-links"><a href="https://craftedwithclarity.com" target="_blank" rel="noopener"
-                            data-hover>Live Demo →</a></div>
-                </div>
-            </div>
-            <div class="work-item" data-reveal>
-                <div class="work-item-visual" style="--accent: #10b981">
-                    <div class="work-item-num">03</div>
-                    <img src="images/baricha.jpg" alt="The Baricha">
-                </div>
-                <div class="work-item-info">
-                    <span class="work-item-tag">E-Commerce</span>
-                    <h3 class="work-item-title">The Baricha</h3>
-                    <p class="work-item-desc">A sophisticated green tea e-commerce site featuring 3D product carousels
-                        and an earth-inspired aesthetic.</p>
-                    <div class="work-item-tech">
-                        <span>PHP</span><span>MySQL</span><span>Swiper.js</span><span>CSS3</span>
-                    </div>
-                    <div class="work-item-links"><a href="https://thebaricha.com" target="_blank" rel="noopener"
-                            data-hover>Live Demo →</a></div>
-                </div>
-            </div>
-            <div class="work-item work-item-reverse" data-reveal>
-                <div class="work-item-visual" style="--accent: #06b6d4">
-                    <div class="work-item-num">04</div>
-                    <img src="images/portfolio.jpg" alt="This Portfolio">
-                </div>
-                <div class="work-item-info">
-                    <span class="work-item-tag">Creative</span>
-                    <h3 class="work-item-title">This Portfolio</h3>
-                    <p class="work-item-desc">The scroll-animated, interactive portfolio you're exploring right now —
-                        zero frameworks, pure creativity.</p>
-                    <div class="work-item-tech">
-                        <span>HTML5</span><span>CSS3</span><span>Canvas</span><span>JavaScript</span>
-                    </div>
-                    <div class="work-item-links"><a href="#" data-hover>Source Code →</a></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section section-dark" id="experience">
-        <div class="container">
-            <div class="section-label" data-reveal><span>04</span> My Journey</div>
-            <div class="exp-timeline">
-                <div class="exp-item" data-reveal data-delay="1">
-                    <div class="exp-dot"></div>
-                    <div class="exp-card">
-                        <div class="exp-year">2025 — 2026</div>
-                        <h3 class="exp-role">Web Dev Intern</h3>
-                        <p class="exp-company">Tech Company</p>
-                        <p class="exp-desc">Full-stack development, version control, agile sprints, code reviews, and
-                            production deployments.</p>
-                    </div>
-                </div>
-                <div class="exp-item" data-reveal data-delay="2">
-                    <div class="exp-dot"></div>
-                    <div class="exp-card">
-                        <div class="exp-year">2022 — NOW</div>
-                        <h3 class="exp-role">Full Stack Developer</h3>
-                        <p class="exp-company">Personal Projects</p>
-                        <p class="exp-desc">Developing end-to-end web applications, learning modern frameworks, and
-                            responsive design.</p>
-                    </div>
-                </div>
-                <div class="exp-item" data-reveal data-delay="3">
-                    <div class="exp-dot"></div>
-                    <div class="exp-card">
-                        <div class="exp-year">2021 — 2022</div>
-                        <h3 class="exp-role">Backend Developer</h3>
-                        <p class="exp-company">Self-Taught Journey</p>
-                        <p class="exp-desc">Building APIs, database management, server-side logic, and performance
-                            optimization.</p>
-                    </div>
-                </div>
-                <div class="exp-item" data-reveal data-delay="4">
-                    <div class="exp-dot">
-                        <div class="exp-dot-pulse"></div>
-                    </div>
-                    <div class="exp-card">
-                        <div class="exp-year">2020 — 2021</div>
-                        <h3 class="exp-role">Frontend Developer</h3>
-                        <p class="exp-company">Freelance</p>
-                        <p class="exp-desc">Building modern web apps for clients — React, animations, responsive design,
-                            performance optimization.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section contact" id="hire">
-        <div class="container">
-            <div class="section-label" data-reveal><span>05</span> Get In Touch</div>
-            <div class="contact-layout">
-                <!-- Left: Info -->
-                <div class="contact-info" data-reveal>
-                    <h2 class="contact-headline">Let's build<br>something <span
-                            class="gradient-text">extraordinary</span></h2>
-                    <p class="contact-subtext">Have a project in mind? I'm available for freelance, full-time, and
-                        collaboration opportunities. Drop me a message!</p>
-                    <div class="contact-details">
-                        <div class="contact-detail">
-                            <div class="contact-detail-icon">
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-card-icon icon-purple" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <path
-                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                    <polyline points="22,6 12,13 2,6" />
+                                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
                                 </svg>
-                            </div>
-                            <div>
-                                <p class="contact-detail-label">Email</p>
-                                <a href="mailto:shivamsingh25104@gmail.com" class="contact-detail-value"
-                                    data-hover>shivamsingh25104@gmail.com</a>
-                            </div>
+                            </span>
+                            <h3 class="skill-card-title">Tools &amp; Platforms</h3>
                         </div>
-                        <div class="contact-detail">
-                            <div class="contact-detail-icon">
+                        <div class="skill-pills">
+                            <span>Git (Version Control)</span>
+                            <span>Linux (Ubuntu)</span>
+                            <span>Cloudflare R2</span>
+                            <span>Swiper.js</span>
+                            <span>HTML5 Canvas</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <span class="skill-card-icon icon-green" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
-                                    <path
-                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                                 </svg>
-                            </div>
-                            <div>
-                                <p class="contact-detail-label">Phone</p>
-                                <a href="tel:+917877568467" class="contact-detail-value" data-hover>+91 7877568467</a>
-                            </div>
+                            </span>
+                            <h3 class="skill-card-title">Payments, Auth &amp; Performance</h3>
                         </div>
-                        <div class="contact-detail">
-                            <div class="contact-detail-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                    <circle cx="12" cy="10" r="3" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="contact-detail-label">Location</p>
-                                <p class="contact-detail-value">India 🇮🇳</p>
-                            </div>
+                        <div class="skill-pills">
+                            <span>Razorpay</span>
+                            <span>Shiprocket</span>
+                            <span>JWT &amp; bcryptjs</span>
+                            <span>SMTP OTP (Nodemailer)</span>
+                            <span>ISR &amp; Caching</span>
+                            <span>Responsive WebP</span>
                         </div>
-                        <div class="contact-detail">
-                            <div class="contact-detail-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="contact-detail-label">Availability</p>
-                                <p class="contact-detail-value"><span class="status-dot"></span> Open to work</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-socials">
-                        <a href="https://github.com/Shivam2401-dev" target="_blank" rel="noopener"
-                            class="contact-social" data-hover aria-label="GitHub"><svg width="18" height="18"
-                                viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                            </svg></a>
-                        <a href="https://linkedin.com/in/" target="_blank" rel="noopener" class="contact-social"
-                            data-hover aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                            </svg></a>
-                        <a href="https://twitter.com/" target="_blank" rel="noopener" class="contact-social" data-hover
-                            aria-label="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                            </svg></a>
+                    </article>
+                </div>
+
+                <div class="spoken-bar" data-reveal data-delay="2">
+                    <span class="spoken-label">Spoken Languages</span>
+                    <div class="spoken-items">
+                        <span><strong>English</strong> &middot; Professional</span>
+                        <span class="meta-dot" aria-hidden="true">&bull;</span>
+                        <span><strong>Hindi</strong> &middot; Native</span>
                     </div>
                 </div>
-                <!-- Right: Form -->
-                <div class="contact-form-wrapper" data-reveal data-delay="1">
-                    <div class="contact-form-glow"></div>
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="text" id="formName" class="form-input" placeholder=" " required
-                                    autocomplete="name">
-                                <label for="formName" class="form-label">Your Name</label>
-                                <div class="form-focus-line"></div>
-                            </div>
-                            <div class="form-group">
-                                <input type="email" id="formEmail" class="form-input" placeholder=" " required
-                                    autocomplete="email">
-                                <label for="formEmail" class="form-label">Your Email</label>
-                                <div class="form-focus-line"></div>
-                            </div>
+
+                <!-- Interactive Orbital Visualization -->
+                <div class="solar-legend" data-reveal aria-hidden="true">
+                    <span><i class="legend-dot dot-pink"></i> Languages</span>
+                    <span><i class="legend-dot dot-cyan"></i> Frameworks &amp; DB</span>
+                    <span><i class="legend-dot dot-purple"></i> Tools &amp; Platform</span>
+                </div>
+
+                <div class="solar-system-wrapper" data-reveal data-delay="1"
+                    aria-label="Interactive orbital map of technical skills">
+                    <div class="solar-system">
+                        <div class="orbit-path orbit-1"></div>
+                        <div class="orbit-path orbit-2"></div>
+                        <div class="orbit-path orbit-3"></div>
+
+                        <div class="sun">
+                            <div class="sun-glow"></div>
+                            <span>STACK</span>
                         </div>
-                        <div class="form-group">
-                            <input type="text" id="formSubject" class="form-input" placeholder=" " autocomplete="off">
-                            <label for="formSubject" class="form-label">Subject</label>
-                            <div class="form-focus-line"></div>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="formMessage" class="form-input form-textarea" placeholder=" " required
-                                rows="5"></textarea>
-                            <label for="formMessage" class="form-label">Your Message</label>
-                            <div class="form-focus-line"></div>
-                        </div>
-                        <button type="submit" class="btn-glow btn-submit" data-hover id="formSubmitBtn">
-                            <span class="btn-submit-text">Send Message</span>
-                            <span class="btn-submit-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <line x1="22" y1="2" x2="11" y2="13" />
-                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                                </svg>
-                            </span>
-                            <span class="btn-submit-loading">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" class="spinner">
-                                    <circle cx="12" cy="12" r="10" />
-                                </svg>
-                            </span>
-                            <span class="btn-submit-success">✓ Sent!</span>
+
+                        <!-- Orbit 1: Languages (5 @ 72deg) -->
+                        <button type="button" class="planet tool-planet"
+                            style="--start-angle: 0deg; --radius: 145px; --duration: 24s;"
+                            aria-label="JavaScript (ES6+) — Programming Language">
+                            <span class="planet-text">JS</span>
+                            <span class="planet-tooltip"><strong>JavaScript (ES6+)</strong><small>Language</small></span>
                         </button>
-                    </form>
+                        <button type="button" class="planet tool-planet"
+                            style="--start-angle: 72deg; --radius: 145px; --duration: 24s;"
+                            aria-label="TypeScript — Programming Language">
+                            <span class="planet-text">TS</span>
+                            <span class="planet-tooltip"><strong>TypeScript</strong><small>Language</small></span>
+                        </button>
+                        <button type="button" class="planet tool-planet"
+                            style="--start-angle: 144deg; --radius: 145px; --duration: 24s;"
+                            aria-label="PHP — Programming Language">
+                            <span class="planet-text">PHP</span>
+                            <span class="planet-tooltip"><strong>PHP</strong><small>Language</small></span>
+                        </button>
+                        <button type="button" class="planet tool-planet"
+                            style="--start-angle: 216deg; --radius: 145px; --duration: 24s;"
+                            aria-label="HTML5 — Markup Language">
+                            <span class="planet-text">HTML5</span>
+                            <span class="planet-tooltip"><strong>HTML5</strong><small>Language</small></span>
+                        </button>
+                        <button type="button" class="planet tool-planet"
+                            style="--start-angle: 288deg; --radius: 145px; --duration: 24s;"
+                            aria-label="CSS3 — Styling Language">
+                            <span class="planet-text">CSS3</span>
+                            <span class="planet-tooltip"><strong>CSS3</strong><small>Language</small></span>
+                        </button>
+
+                        <!-- Orbit 2: Frameworks, Libraries & Databases (5 @ 72deg) -->
+                        <button type="button" class="planet backend-planet"
+                            style="--start-angle: 36deg; --radius: 235px; --duration: 38s;"
+                            aria-label="React.js — Frontend Library">
+                            <span class="planet-text">React</span>
+                            <span class="planet-tooltip"><strong>React.js</strong><small>Framework / Library</small></span>
+                        </button>
+                        <button type="button" class="planet backend-planet"
+                            style="--start-angle: 108deg; --radius: 235px; --duration: 38s;"
+                            aria-label="Next.js — Full-Stack React Framework">
+                            <span class="planet-text">Next</span>
+                            <span class="planet-tooltip"><strong>Next.js</strong><small>Framework / Library</small></span>
+                        </button>
+                        <button type="button" class="planet backend-planet"
+                            style="--start-angle: 180deg; --radius: 235px; --duration: 38s;"
+                            aria-label="MySQL — Relational Database">
+                            <span class="planet-text">MySQL</span>
+                            <span class="planet-tooltip"><strong>MySQL</strong><small>Relational Database</small></span>
+                        </button>
+                        <button type="button" class="planet backend-planet"
+                            style="--start-angle: 252deg; --radius: 235px; --duration: 38s;"
+                            aria-label="REST APIs — Backend Architecture">
+                            <span class="planet-text">REST</span>
+                            <span class="planet-tooltip"><strong>REST APIs</strong><small>Backend Architecture</small></span>
+                        </button>
+                        <button type="button" class="planet backend-planet"
+                            style="--start-angle: 324deg; --radius: 235px; --duration: 38s;"
+                            aria-label="UI Components — Reusable Systems">
+                            <span class="planet-text">UI</span>
+                            <span class="planet-tooltip"><strong>UI Components</strong><small>Design Systems</small></span>
+                        </button>
+
+                        <!-- Orbit 3: Tools & Platforms (4 @ 90deg) -->
+                        <button type="button" class="planet front-planet"
+                            style="--start-angle: 0deg; --radius: 320px; --duration: 52s;"
+                            aria-label="Git — Version Control">
+                            <span class="planet-text">Git</span>
+                            <span class="planet-tooltip"><strong>Git (Version Control)</strong><small>Tools</small></span>
+                        </button>
+                        <button type="button" class="planet front-planet"
+                            style="--start-angle: 90deg; --radius: 320px; --duration: 52s;"
+                            aria-label="Linux (Ubuntu) — Operating System">
+                            <span class="planet-text">Linux</span>
+                            <span class="planet-tooltip"><strong>Linux (Ubuntu)</strong><small>Platform</small></span>
+                        </button>
+                        <button type="button" class="planet front-planet"
+                            style="--start-angle: 180deg; --radius: 320px; --duration: 52s;"
+                            aria-label="Node.js — JavaScript Runtime">
+                            <span class="planet-text">Node</span>
+                            <span class="planet-tooltip"><strong>Node.js</strong><small>Runtime</small></span>
+                        </button>
+                        <button type="button" class="planet front-planet"
+                            style="--start-angle: 270deg; --radius: 320px; --duration: 52s;"
+                            aria-label="Cloudflare R2 — Cloud Media Storage">
+                            <span class="planet-text">R2</span>
+                            <span class="planet-tooltip"><strong>Cloudflare R2</strong><small>Cloud Storage</small></span>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- WORK / PROJECTS -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-label" data-reveal><span>03</span> Featured Work</div>
+                <div class="section-header-block" data-reveal>
+                    <h2 class="section-title">Live production <span class="gradient-text">projects</span></h2>
+                    <p class="section-subtitle">Two full-stack e-commerce platforms architected, deployed, and running
+                        in production.</p>
+                </div>
+            </div>
+            <div class="work-showcase">
+                <!-- Project 01: Neelghar -->
+                <article class="work-item" data-reveal>
+                    <div class="work-item-media">
+                        <div class="browser-chrome">
+                            <div class="browser-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer"
+                                class="browser-url" data-hover aria-label="Open neelghar.com">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" aria-hidden="true">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                neelghar.com
+                                <span aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                        <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer"
+                            class="work-item-visual" style="--accent: #7c3aed" data-hover
+                            aria-label="Visit Neelghar live website at neelghar.com">
+                            <img src="images/neelghar.jpg"
+                                alt="Neelghar — Full-Stack Traditional Saree E-Commerce Platform storefront"
+                                width="1024" height="514" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="work-item-info">
+                        <div class="work-item-meta">
+                            <span class="work-item-tag">Full-Stack E-Commerce</span>
+                            <span class="work-item-live"><i class="status-dot" aria-hidden="true"></i> Live</span>
+                        </div>
+                        <h3 class="work-item-title">
+                            <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer"
+                                data-hover>Neelghar</a>
+                        </h3>
+                        <p class="work-item-desc">Architected and deployed a production e-commerce storefront managing
+                            <strong>770+ products across 10 categories</strong> and <strong>13,600+ media assets on
+                                Cloudflare R2</strong>.</p>
+                        <ul class="work-item-highlights">
+                            <li>Integrated <strong>Razorpay</strong> payments and <strong>Shiprocket</strong> shipping
+                                workflows backed by a modular Next.js, TypeScript, and MySQL architecture.</li>
+                            <li>Built a mobile-first frontend with React Context, <code>sessionStorage</code> guest-state
+                                caching, ISR/<code>unstable_cache</code>, and responsive WebP <code>srcSet</code>
+                                delivery.</li>
+                            <li>Implemented customer/admin access control with stateless JWTs (separate secrets),
+                                <code>bcryptjs</code> hashing, SMTP OTP password reset, and security headers.</li>
+                        </ul>
+                        <div class="work-item-tech">
+                            <span>Next.js</span>
+                            <span>TypeScript</span>
+                            <span>Node.js</span>
+                            <span>MySQL</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>Cloudflare R2</span>
+                            <span>Razorpay</span>
+                            <span>Shiprocket</span>
+                        </div>
+                        <div class="work-item-links">
+                            <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer"
+                                class="btn-project" data-hover>
+                                <span>neelghar.com</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 02: The Baricha -->
+                <article class="work-item work-item-reverse" data-reveal>
+                    <div class="work-item-media">
+                        <div class="browser-chrome">
+                            <div class="browser-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer"
+                                class="browser-url" data-hover aria-label="Open thebaricha.com">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" aria-hidden="true">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                thebaricha.com
+                                <span aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                        <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer"
+                            class="work-item-visual" style="--accent: #10b981" data-hover
+                            aria-label="Visit The Baricha live website at thebaricha.com">
+                            <img src="images/baricha.jpg"
+                                alt="The Baricha — Premium Green Tea E-Commerce Platform storefront"
+                                width="1350" height="648" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="work-item-info">
+                        <div class="work-item-meta">
+                            <span class="work-item-tag tag-green">E-Commerce Platform</span>
+                            <span class="work-item-live"><i class="status-dot" aria-hidden="true"></i> Live</span>
+                        </div>
+                        <h3 class="work-item-title">
+                            <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer" data-hover>The
+                                Baricha</a>
+                        </h3>
+                        <p class="work-item-desc">Engineered a specialty green tea e-commerce platform backed by a
+                            <strong>normalized 13-table relational schema</strong> with atmospheric visual storytelling.
+                        </p>
+                        <ul class="work-item-highlights">
+                            <li>Built product variants, multi-image galleries, and asynchronous Fetch API endpoints for
+                                cart, wishlist, and promo-code validation.</li>
+                            <li>Implemented checkout, order creation, real-time stock deduction, guest-to-user cart
+                                migration on login, and an admin dashboard for revenue, orders, products, and coupons.
+                            </li>
+                            <li>Crafted HTML5 Canvas particle effects (floating leaves and steam), Swiper carousels,
+                                password-hashed authentication, and unified HTTP 400–503 error routing.</li>
+                        </ul>
+                        <div class="work-item-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>Swiper.js</span>
+                            <span>HTML5 Canvas</span>
+                            <span>Fetch API</span>
+                        </div>
+                        <div class="work-item-links">
+                            <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer"
+                                class="btn-project btn-project-green" data-hover>
+                                <span>thebaricha.com</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE, EDUCATION & ACHIEVEMENTS -->
+        <section class="section section-dark" id="experience">
+            <div class="container">
+                <div class="section-label" data-reveal><span>04</span> Experience &amp; Education</div>
+                <div class="section-header-block" data-reveal>
+                    <h2 class="section-title">My professional <span class="gradient-text">journey</span></h2>
+                    <p class="section-subtitle">Industry experience, academic foundation, and hackathon recognition.</p>
+                </div>
+
+                <div class="journey-grid">
+                    <!-- Experience & Achievement -->
+                    <div class="journey-column">
+                        <h3 class="journey-col-title" data-reveal>Experience</h3>
+                        <div class="exp-timeline">
+                            <div class="exp-item" data-reveal data-delay="1">
+                                <div class="exp-dot">
+                                    <div class="exp-dot-pulse"></div>
+                                </div>
+                                <div class="exp-card">
+                                    <div class="exp-year">JUL 2026 &ndash; OCT 2026</div>
+                                    <h4 class="exp-role">Full Stack Developer Intern</h4>
+                                    <p class="exp-company">Techies Gateway &middot; Remote</p>
+                                    <p class="exp-project">Project: <strong>Xeerod</strong> (Job Portal Web Application)</p>
+                                    <ul class="exp-bullets">
+                                        <li>Built accessible, reusable component libraries in Next.js, optimizing asset
+                                            delivery to reduce bundle sizes by <strong>25%</strong> and keep page loads
+                                            under <strong>1.2s</strong>.</li>
+                                        <li>Collaborated remotely to craft clean UI/UX components and integrate API
+                                            logic for job listings and applicant tracking.</li>
+                                    </ul>
+                                    <div class="work-item-tech exp-tech">
+                                        <span>Next.js</span>
+                                        <span>TypeScript</span>
+                                        <span>PHP</span>
+                                        <span>MySQL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="journey-col-title journey-col-title-spaced" data-reveal>Achievements</h3>
+                        <div class="achievement-card" data-reveal data-delay="1">
+                            <div class="achievement-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="8" r="6" />
+                                    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="exp-year">2024 &middot; HACKATHON</div>
+                                <h4 class="exp-role">Silver Medal &mdash; Quantum University Hackathon</h4>
+                                <p class="exp-desc">Project: <strong>Student Monitoring System with Face
+                                        Attendance</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="journey-column">
+                        <h3 class="journey-col-title" data-reveal>Education</h3>
+                        <div class="exp-timeline">
+                            <div class="exp-item" data-reveal data-delay="1">
+                                <div class="exp-dot">
+                                    <div class="exp-dot-pulse"></div>
+                                </div>
+                                <div class="exp-card">
+                                    <div class="exp-year">AUG 2024 &ndash; JUL 2027</div>
+                                    <h4 class="exp-role">B.Tech, Computer Science and Engineering</h4>
+                                    <p class="exp-company">Quantum University, Roorkee</p>
+                                    <p class="exp-desc">Final-year undergraduate focused on full-stack web engineering,
+                                        database design, software architecture, and applied development.</p>
+                                </div>
+                            </div>
+                            <div class="exp-item" data-reveal data-delay="2">
+                                <div class="exp-dot"></div>
+                                <div class="exp-card">
+                                    <div class="exp-year">AUG 2021 &ndash; JUN 2024</div>
+                                    <h4 class="exp-role">Diploma, Computer Science and Engineering</h4>
+                                    <p class="exp-company">NIMS University, Jaipur</p>
+                                    <p class="exp-desc">Built a strong foundation in programming, web technologies,
+                                        relational databases, and computer science fundamentals.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact" id="hire">
+            <div class="container">
+                <div class="section-label" data-reveal><span>05</span> Get In Touch</div>
+                <div class="contact-layout">
+                    <!-- Left: Info -->
+                    <div class="contact-info" data-reveal>
+                        <h2 class="contact-headline">Let's build<br>something <span
+                                class="gradient-text">impactful</span></h2>
+                        <p class="contact-subtext">Looking for a Full-Stack Developer for your engineering team or next
+                            web application? Feel free to reach out directly via email, phone, or the message form.</p>
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <div class="contact-detail-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                </div>
+                                <div class="contact-detail-body">
+                                    <p class="contact-detail-label">Email</p>
+                                    <div class="contact-email-row">
+                                        <a href="mailto:kumarshivam250104@gmail.com" class="contact-detail-value"
+                                            data-hover>kumarshivam250104@gmail.com</a>
+                                        <button type="button" class="copy-email-btn" id="copyEmailBtn"
+                                            data-email="kumarshivam250104@gmail.com" data-hover
+                                            aria-label="Copy email address">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <div class="contact-detail-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="contact-detail-label">Phone</p>
+                                    <a href="tel:+917877568467" class="contact-detail-value" data-hover>+91
+                                        7877568467</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <div class="contact-detail-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="contact-detail-label">Location</p>
+                                    <p class="contact-detail-value">India</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <div class="contact-detail-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="contact-detail-label">Availability</p>
+                                    <p class="contact-detail-value"><span class="status-dot" aria-hidden="true"></span>
+                                        Open to Full-Time &amp; Freelance</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-socials">
+                            <a href="https://github.com/Shivam2401-dev" target="_blank" rel="noopener noreferrer"
+                                class="contact-social" data-hover aria-label="GitHub profile">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/shivam-kumar-83ba3a269" target="_blank"
+                                rel="noopener noreferrer" class="contact-social" data-hover aria-label="LinkedIn profile">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Form -->
+                    <div class="contact-form-wrapper" data-reveal data-delay="1">
+                        <div class="contact-form-glow" aria-hidden="true"></div>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="formName" class="form-input" placeholder=" " required
+                                        autocomplete="name">
+                                    <label for="formName" class="form-label">Your Name</label>
+                                    <div class="form-focus-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="formEmail" class="form-input" placeholder=" " required
+                                        autocomplete="email">
+                                    <label for="formEmail" class="form-label">Your Email</label>
+                                    <div class="form-focus-line"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="formSubject" class="form-input" placeholder=" "
+                                    autocomplete="off">
+                                <label for="formSubject" class="form-label">Subject</label>
+                                <div class="form-focus-line"></div>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="formMessage" class="form-input form-textarea" placeholder=" " required
+                                    rows="5"></textarea>
+                                <label for="formMessage" class="form-label">Your Message</label>
+                                <div class="form-focus-line"></div>
+                            </div>
+                            <button type="submit" class="btn-glow btn-submit" data-hover id="formSubmitBtn">
+                                <span class="btn-submit-text">Send Message</span>
+                                <span class="btn-submit-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="22" y1="2" x2="11" y2="13" />
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                    </svg>
+                                </span>
+                                <span class="btn-submit-loading" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" class="spinner">
+                                        <circle cx="12" cy="12" r="10" stroke-dasharray="40 20" />
+                                    </svg>
+                                </span>
+                                <span class="btn-submit-success">&#10003; Draft Opened</span>
+                            </button>
+                            <p class="form-note">Submitting opens a pre-filled email draft in your default mail client.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-inner">
-                <p class="footer-copy">&copy; 2026 Shivam. Crafted with obsession.</p>
+                <p class="footer-copy">&copy; 2026 Shivam Kumar. All rights reserved.</p>
                 <div class="footer-links">
-                    <a href="https://github.com/Shivam2401-dev" target="_blank" rel="noopener" data-hover>GitHub</a>
-                    <a href="https://linkedin.com/in/" target="_blank" rel="noopener" data-hover>LinkedIn</a>
-                    <a href="mailto:shivamsingh25104@gmail.com" data-hover>Email</a>
+                    <a href="https://neelghar.com" target="_blank" rel="noopener noreferrer" data-hover>neelghar.com</a>
+                    <a href="https://thebaricha.com" target="_blank" rel="noopener noreferrer"
+                        data-hover>thebaricha.com</a>
+                    <a href="https://github.com/Shivam2401-dev" target="_blank" rel="noopener noreferrer"
+                        data-hover>GitHub</a>
+                    <a href="https://www.linkedin.com/in/shivam-kumar-83ba3a269" target="_blank"
+                        rel="noopener noreferrer" data-hover>LinkedIn</a>
+                    <a href="mailto:kumarshivam250104@gmail.com" data-hover>Email</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top" data-hover>&#8593;</button>
 
     <script src="js/main.js"></script>
 </body>
