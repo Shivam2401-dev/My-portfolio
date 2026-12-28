@@ -4,7 +4,6 @@
 (() => {
     'use strict';
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
     // ==========================================
@@ -100,15 +99,15 @@
     // INTERACTIVE CONSTELLATION CANVAS
     // ==========================================
     const canvas = document.getElementById('bgCanvas');
-    if (canvas && !prefersReducedMotion) {
+    if (canvas) {
         const ctx = canvas.getContext('2d');
         let W = 0;
         let H = 0;
         let rafId = null;
         let isHidden = document.hidden;
         const mouseCanvas = { x: -9999, y: -9999 };
-        const CONNECT_DIST = 140;
-        const MOUSE_DIST = 185;
+        const CONNECT_DIST = 150;
+        const MOUSE_DIST = 200;
 
         const resizeCanvas = () => {
             W = canvas.width = window.innerWidth;
@@ -117,13 +116,13 @@
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
-        const particleCount = window.innerWidth < 768 ? 36 : 68;
+        const particleCount = window.innerWidth < 768 ? 40 : 80;
         const particles = Array.from({ length: particleCount }, () => ({
             x: Math.random() * W,
             y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            r: Math.random() * 1.4 + 0.5
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            r: Math.random() * 1.5 + 0.5
         }));
 
         function animateCanvas() {
@@ -141,13 +140,13 @@
                 const mdy = mouseCanvas.y - p.y;
                 const mdist = Math.hypot(mdx, mdy);
                 if (mdist < MOUSE_DIST && mdist > 0) {
-                    p.x += mdx * 0.005;
-                    p.y += mdy * 0.005;
+                    p.x += mdx * 0.008;
+                    p.y += mdy * 0.008;
                 }
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(139, 92, 246, 0.45)';
+                ctx.fillStyle = 'rgba(139, 92, 246, 0.5)';
                 ctx.fill();
 
                 for (let j = i + 1; j < particles.length; j++) {
@@ -157,7 +156,7 @@
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = `rgba(139, 92, 246, ${0.1 * (1 - dist / CONNECT_DIST)})`;
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${0.12 * (1 - dist / CONNECT_DIST)})`;
                         ctx.lineWidth = 0.5;
                         ctx.stroke();
                     }
@@ -167,8 +166,8 @@
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(mouseCanvas.x, mouseCanvas.y);
-                    ctx.strokeStyle = `rgba(34, 211, 238, ${0.18 * (1 - mdist / MOUSE_DIST)})`;
-                    ctx.lineWidth = 0.75;
+                    ctx.strokeStyle = `rgba(34, 211, 238, ${0.2 * (1 - mdist / MOUSE_DIST)})`;
+                    ctx.lineWidth = 0.8;
                     ctx.stroke();
                 }
             }
@@ -247,7 +246,7 @@
     // SCROLL REVEAL
     // ==========================================
     const revealEls = document.querySelectorAll('[data-reveal]');
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
         revealEls.forEach(el => el.classList.add('visible'));
     } else {
         const revealObs = new IntersectionObserver(entries => {
@@ -265,7 +264,7 @@
     // STAT COUNTERS (decimal + suffix aware)
     // ==========================================
     const statEls = document.querySelectorAll('.stat-num[data-count]');
-    if (statEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    if (statEls.length && 'IntersectionObserver' in window) {
         const cntObs = new IntersectionObserver(entries => {
             entries.forEach(e => {
                 if (!e.isIntersecting) return;
@@ -335,7 +334,7 @@
 
         if (toTop) toTop.classList.toggle('visible', y > 500);
 
-        if (heroContent && !prefersReducedMotion && y < window.innerHeight) {
+        if (heroContent && y < window.innerHeight) {
             heroContent.style.transform = `translateY(${y * 0.24}px)`;
             heroContent.style.opacity = Math.max(0.15, 1 - (y / window.innerHeight) * 0.85);
         }
@@ -370,7 +369,7 @@
 
     if (toTop) {
         toTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -383,7 +382,7 @@
             if (!target) return;
             e.preventDefault();
             const top = target.id === 'hero' ? 0 : Math.max(0, target.offsetTop - 72);
-            window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            window.scrollTo({ top, behavior: 'smooth' });
         });
     });
 
@@ -391,7 +390,7 @@
     // TYPED TEXT
     // ==========================================
     const typedEl = document.getElementById('heroTyped');
-    if (typedEl && !prefersReducedMotion) {
+    if (typedEl) {
         const phrases = [
             'full-stack web applications',
             'scalable e-commerce platforms',
@@ -424,7 +423,7 @@
     // 3D TILT ON ABOUT CARD (subtle)
     // ==========================================
     const card3d = document.querySelector('.about-card-3d');
-    if (card3d && isFinePointer && !prefersReducedMotion) {
+    if (card3d && isFinePointer) {
         card3d.addEventListener('mousemove', e => {
             const r = card3d.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width - 0.5;
