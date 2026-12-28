@@ -1343,8 +1343,7 @@ body.has-custom-cursor .cursor-ring {
     transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
 }
 
-.solar-system:hover .planet,
-.solar-system:focus-within .planet {
+.solar-system:hover .planet {
     animation-play-state: paused;
 }
 
@@ -2429,26 +2428,4 @@ a.contact-detail-value:hover {
     }
 }
 
-/* REDUCED MOTION */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-
-    [data-reveal] {
-        opacity: 1;
-        transform: none;
-    }
-
-    .marquee-inner {
-        animation: none;
-    }
-}
+/* END */

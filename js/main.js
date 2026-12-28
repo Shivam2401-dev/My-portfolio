@@ -21,16 +21,14 @@
     }
 
     // ==========================================
-    // PRELOADER (crisp, fast, respects reduced motion)
+    // PRELOADER with Particles
     // ==========================================
     const preloader = document.getElementById('preloader');
     const counter = document.getElementById('preloaderCounter');
     const barFill = document.getElementById('preloaderBarFill');
     const loaderCanvas = document.getElementById('loaderCanvas');
 
-    if (preloader && prefersReducedMotion) {
-        preloader.remove();
-    } else if (preloader && counter && barFill && loaderCanvas) {
+    if (preloader && counter && barFill && loaderCanvas) {
         const lctx = loaderCanvas.getContext('2d');
         const resizeLoader = () => {
             loaderCanvas.width = window.innerWidth;
@@ -39,7 +37,7 @@
         resizeLoader();
         window.addEventListener('resize', resizeLoader);
 
-        const loaderParticles = Array.from({ length: 42 }, () => ({
+        const loaderParticles = Array.from({ length: 50 }, () => ({
             x: Math.random() * loaderCanvas.width,
             y: Math.random() * loaderCanvas.height,
             r: Math.random() * 1.8 + 0.6,
@@ -62,13 +60,28 @@
                 lctx.fillStyle = p.color + '0.5)';
                 lctx.fill();
             }
+            for (let i = 0; i < loaderParticles.length; i++) {
+                for (let j = i + 1; j < loaderParticles.length; j++) {
+                    const dx = loaderParticles[i].x - loaderParticles[j].x;
+                    const dy = loaderParticles[i].y - loaderParticles[j].y;
+                    const d = Math.hypot(dx, dy);
+                    if (d < 120) {
+                        lctx.beginPath();
+                        lctx.moveTo(loaderParticles[i].x, loaderParticles[i].y);
+                        lctx.lineTo(loaderParticles[j].x, loaderParticles[j].y);
+                        lctx.strokeStyle = `rgba(139,92,246,${0.15 * (1 - d / 120)})`;
+                        lctx.lineWidth = 0.5;
+                        lctx.stroke();
+                    }
+                }
+            }
             requestAnimationFrame(drawLoaderParticles);
         }
         drawLoaderParticles();
 
         let count = 0;
         const countUp = setInterval(() => {
-            count = Math.min(100, count + Math.floor(Math.random() * 10) + 8);
+            count = Math.min(100, count + Math.floor(Math.random() * 6) + 3);
             counter.textContent = count + '%';
             barFill.style.width = count + '%';
             if (count >= 100) {
@@ -78,9 +91,9 @@
                     loaderRunning = false;
                     window.removeEventListener('resize', resizeLoader);
                     setTimeout(() => preloader.remove(), 950);
-                }, 180);
+                }, 350);
             }
-        }, 40);
+        }, 45);
     }
 
     // ==========================================
